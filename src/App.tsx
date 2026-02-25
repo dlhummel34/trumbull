@@ -26,10 +26,9 @@ export default function App() {
     setBreaches([]);
 
     try {
-      const targetUrl = `https://haveibeenpwned.com/api/v3/breachedaccount/${email}?truncateResponse=false`;
-      const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+      const targetUrl = `/api/hibp/${encodeURIComponent(email)}`;
 
-      const response = await fetch(proxyUrl, {
+      const response = await fetch(targetUrl, {
         headers: {
           'hibp-api-key': import.meta.env.VITE_HIBP_API_KEY,
           'user-agent': 'TrumbullTech-Demo',
